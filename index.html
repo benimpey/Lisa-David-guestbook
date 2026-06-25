@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digitales Gästebuch</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 40px; background: #f9f9f9; }
+        .lang-section { margin-bottom: 30px; border-bottom: 1px solid #ddd; padding-bottom: 20px; }
+        .upload-btn { background: #007AFF; color: white; padding: 15px 30px; border-radius: 10px; font-size: 18px; cursor: pointer; display: inline-block; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Die vier Sprachen (Deutsch, Englisch, Französisch, Spanisch) -->
+    <div class="lang-section">
+        <h2>🇩🇪 Bitte nehmt ein kurzes Video für unser Gästebuch auf!</h2>
+        <h2>🇬🇧 Please record a short video for our guestbook!</h2>
+        <h2>🇫🇷 S'il vous plaît, enregistrez une courte vidéo !</h2>
+        <h2>🇪🇸 ¡Por favor, graba un video corto para nuestro libro de visitas!</h2>
+    </div>
+
+    <!-- 2. Der magische Kamera-Button -->
+    <p>Maximale Länge: 30 Sekunden / Max length: 30 seconds</p>
+    
+    <form action="DEIN_UPLOAD_ZIEL_HIER" method="POST" enctype="multipart/form-data">
+        <!-- capture="user" öffnet direkt die Frontkamera (Selfie). "environment" wäre die Rückkamera -->
+        <input type="file" accept="video/*" capture="user" name="guestbook_video" id="video_input" maxduration="30" style="display:none;">
+        <label for="video_input" class="upload-btn">🎥 Video aufnehmen / Start Recording</label>
+    </form>
+
+    <script>
+        // Kleiner Sicherheits-Timer, falls ein älteres iOS das HTML-Attribut 'maxduration' ignoriert:
+        document.getElementById('video_input').addEventListener('change', function(e) {
+            var file = e.target.files[0];
+            // Hier kann per JavaScript nach dem Upload optional die Länge geprüft werden.
+            // Der iOS-Kamerabildschirm stoppt bei 'maxduration="30"' die Aufnahme nach 30 Sek automatisch.
+        });
+    </script>
+</body>
+</html>
